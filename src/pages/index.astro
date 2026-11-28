@@ -5,6 +5,7 @@ import { education } from '../data/education';
 const recommendations = [
   {
     "n": "River Brandon",
+    "linkedin": "https://www.linkedin.com/in/riverbrandon",
     "g": "Managers",
     "role": "Former reporting manager · Pluralsight",
     "date": "September 2026",
@@ -13,6 +14,7 @@ const recommendations = [
   },
   {
     "n": "Manikandan Baluchamy",
+    "linkedin": "https://www.linkedin.com/in/manikandan-baluchamy-1594166",
     "g": "Managers",
     "role": "Former reporting manager · Optum",
     "date": "July 2025",
@@ -21,6 +23,7 @@ const recommendations = [
   },
   {
     "n": "Tamara Fedde",
+    "linkedin": "https://www.linkedin.com/in/tamarafedde",
     "g": "Peers & partners",
     "role": "Fellow Senior Design Manager · Pluralsight",
     "date": "June 2025",
@@ -29,6 +32,7 @@ const recommendations = [
   },
   {
     "n": "Sampoojya Choppalli",
+    "linkedin": "https://in.linkedin.com/in/sampoojya-choppalli-12001516b",
     "g": "Peers & partners",
     "role": "Product colleague · Pluralsight",
     "date": "July 2025",
@@ -37,6 +41,7 @@ const recommendations = [
   },
   {
     "n": "Niharika Mathur",
+    "linkedin": "https://in.linkedin.com/in/mathur-niharika",
     "g": "Direct reports",
     "role": "Former direct report · Pluralsight",
     "date": "July 2025",
@@ -45,6 +50,7 @@ const recommendations = [
   },
   {
     "n": "Pulkit Sinha",
+    "linkedin": "https://in.linkedin.com/in/pulkitsinha1",
     "g": "Direct reports",
     "role": "Former direct report · Pluralsight",
     "date": "July 2025",
@@ -53,6 +59,7 @@ const recommendations = [
   },
   {
     "n": "Sukanya Jain",
+    "linkedin": "https://in.linkedin.com/in/sukanya-jain-329163277",
     "g": "Direct reports",
     "role": "Former direct report",
     "date": "July 2025",
@@ -61,6 +68,7 @@ const recommendations = [
   },
   {
     "n": "Preya Avadhani",
+    "linkedin": "https://in.linkedin.com/in/preya-avadhani-93b06a302",
     "g": "Direct reports",
     "role": "Former UX Design Intern · Pluralsight",
     "date": "July 2025",
@@ -69,6 +77,7 @@ const recommendations = [
   },
   {
     "n": "Ashok C Koruprolu",
+    "linkedin": "https://it.linkedin.com/in/ashokckoruprolu",
     "g": "Academic collaborators",
     "role": "Master’s programme colleague",
     "date": "June 2025",
@@ -77,6 +86,7 @@ const recommendations = [
   },
   {
     "n": "Silvia Natale",
+    "linkedin": "https://it.linkedin.com/in/silvia-natale-142415147",
     "g": "Academic collaborators",
     "role": "Master’s project collaborator",
     "date": "June 2025",
@@ -112,7 +122,7 @@ const recommendations = [
     <p class="eyebrow">Professional recommendations</p>
     <h2 id="recommendations-title">Through the eyes<br />of others.</h2>
     <p>Perspectives from the people I have led, worked alongside and learned with.</p>
-    <a class="recommendation-source" href="https://www.linkedin.com/in/get2knowmani/details/recommendations/">Original recommendations on LinkedIn <span aria-hidden="true">↗</span></a>
+    <a class="recommendation-source" href="https://www.linkedin.com/in/get2knowmani/details/recommendations/" target="_blank" rel="noopener noreferrer">Original recommendations on LinkedIn <span aria-hidden="true">↗</span></a>
   </div>
   <div class="recommendation-explorer" data-recommendation-explorer>
     <div class="recommendation-filters" hidden data-recommendation-controls>
@@ -124,7 +134,7 @@ const recommendations = [
         <figcaption class="recommendation-theme">{item.theme}</figcaption>
         <span class="quote-mark" aria-hidden="true">“</span>
         <blockquote><p>{item.quote}</p></blockquote>
-        <div class="recommendation-credit"><strong>{item.n}</strong><span>{item.role}</span><span class="recommendation-date">{item.date} · LinkedIn recommendation excerpt</span></div>
+        <div class="recommendation-credit"><a class="recommender-profile" href={item.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`View ${item.n} on LinkedIn (opens in a new tab)`}><strong>{item.n}</strong><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3Zm-1.5-11.3A1.75 1.75 0 1 1 6.5 4.2a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-1.2-.4-2-1.5-2-1.2 0-1.8.9-1.8 2V19h-3V9h2.9v1.4c.6-.9 1.5-1.6 3-1.6 2.3 0 3.4 1.5 3.4 4.3Z"/></svg></a><span>{item.role}</span><span class="recommendation-date">{item.date} · LinkedIn recommendation excerpt</span><a class="recommendation-original" href="https://www.linkedin.com/in/get2knowmani/details/recommendations/" target="_blank" rel="noopener noreferrer" aria-label={`View received recommendations on LinkedIn, including ${item.n}'s recommendation (opens in a new tab)`}>View received recommendations on LinkedIn <span aria-hidden="true">↗</span></a></div>
       </figure>)}
     </div>
     <div class="recommendation-navigation" hidden data-recommendation-controls>
@@ -199,6 +209,7 @@ const recommendations = [
 .recommendation-explorer button:focus-visible,.recommendation-explorer select:focus-visible,.recommendation-progress :global(button:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:740px){.recommendations{grid-template-columns:1fr;gap:25px;padding:32px 0 40px}.recommendation-card{min-height:280px}.recommendation-intro h2 br{display:none}.recommendation-filters{flex-wrap:wrap}}
 
+.recommender-profile{display:inline-flex;align-items:center;gap:10px;justify-self:start;min-height:32px;color:var(--accent);text-decoration:none}.recommender-profile strong{color:var(--accent)}.recommender-profile:hover strong{text-decoration:underline}.recommendation-original{display:inline-flex;align-items:center;gap:7px;justify-self:start;min-height:36px;color:var(--accent);font-size:12px;text-underline-offset:3px}.recommendation-original span{color:var(--accent)}
 </style>
 
 <script>
