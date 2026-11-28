@@ -4,11 +4,25 @@ import { career, profile } from '../data/career';
 import { education } from '../data/education';
 ---
 <Layout>
-  <section class="intro" aria-labelledby="intro-title">
-    <div class="intro-top"><p class="eyebrow">Product Design & Strategy Leader</p><span class="edition">A personal portfolio</span></div>
-    <h1 id="intro-title">Manivannan<span class="surname">Kalyanasundaram<span class="accent">.</span></span></h1>
-    <div class="intro-bottom"><p>Making complex things<br /><em>feel human.</em></p><div class="intro-note"><p>From shaping experiences to leading<br class="desktop-break" /> teams, products, and systems.</p><a href="#career-education">Explore my journey <span aria-hidden="true">↓</span></a></div></div>
-  </section>
+  <section class="intro identity-intro" aria-labelledby="intro-title">
+  <div class="intro-top"><p class="eyebrow">Design Leader · Strategic Design</p></div>
+  <div class="identity-grid">
+    <div class="identity-copy">
+      <h1 id="intro-title">Manivannan<span class="surname">Kalyanasundaram<span class="accent">.</span></span></h1>
+      <p class="identity-role">Design Leader</p>
+      <p class="identity-statement">Designing products, systems and organisations.</p>
+      <p class="identity-description">I am interested in how design can contribute not only to better products, but also to better decisions, stronger teams and the way organisations create value.</p>
+      <div class="identity-actions"><a href="#career-education">Explore my journey <span aria-hidden="true">↓</span></a><!-- Approved, contact-free résumé download to be inserted here. --></div>
+    </div>
+    <details class="identity-art"><summary aria-label="Explore the geometric composition"><svg viewBox="0 0 340 300" role="img" aria-label="Blue square, periwinkle circle and charcoal triangle on a modular grid"><rect x="20" y="20" width="300" height="260" fill="none" stroke="#d8dfeb"/><path d="M20 100H320M20 180H320M100 20V280M180 20V280M260 20V280" stroke="#d8dfeb" stroke-width=".7"/><rect class="shape one" x="35" y="48" width="150" height="150" fill="#2948e7"/><circle class="shape two" cx="202" cy="130" r="78" fill="#a8b9ff"/><path class="shape three" d="M166 253L249 87L326 253Z" fill="#262626"/><circle cx="117" cy="145" r="24" fill="white"/></svg><span class="art-caption">Order, curiosity and purpose. <span aria-hidden="true">+</span></span></summary><p>A small experiment in the relationship between structure and play.</p></details>
+  </div>
+</section>
+<section class="practice-section" aria-labelledby="practice-title">
+  <p class="eyebrow">My practice</p><h2 id="practice-title">Design beyond the interface.</h2>
+  <div class="practice-grid">
+    {[{title:'Design leadership',description:'Building teams, developing capability and creating conditions for good design decisions.'},{title:'Product & systems design',description:'Connecting user needs, product direction and coherent, scalable experiences.'},{title:'Strategy & innovation',description:'Reframing challenges through research, systems thinking and strategic design.'},{title:'Organisational transformation',description:'Exploring the relationship between design maturity, ways of working and enterprise value.'}].map(item=><div class="practice-tile"><h3>{item.title}</h3><p>{item.description}</p></div>)}
+  </div>
+</section>
 
   <div id="career-education">
   <section class="career" id="career" aria-labelledby="career-title">
@@ -29,4 +43,19 @@ import { education } from '../data/education';
     </div>
   </section>
   </div>
+<!-- Verified LinkedIn recommendations will be added once the owner supplies or approves the exact text and attribution. -->
 </Layout>
+<style>
+.identity-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);align-items:center;gap:clamp(24px,4vw,50px);margin-top:32px}
+.identity-copy h1{font-size:clamp(30px,5.5vw,80px);line-height:1.07;letter-spacing:-.055em;overflow-wrap:anywhere;margin:0;color:var(--accent)}
+.identity-role{font-size:clamp(24px,3vw,38px);font-weight:600;margin-top:20px;letter-spacing:-.035em}
+.identity-statement{font-size:clamp(18px,2vw,27px);line-height:1.4;margin-top:15px}
+.identity-description{font-size:15px;line-height:1.8;color:var(--muted);max-width:55ch;margin-top:18px}
+.identity-actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px}
+.identity-actions a{display:inline-flex;align-items:center;gap:12px;min-height:44px;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;font-size:13px}
+.identity-art{background:#ebf0ff;padding:18px}
+.identity-art summary{list-style:none;cursor:pointer}.identity-art summary::-webkit-details-marker{display:none}.identity-art summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.identity-art svg{width:100%;height:auto;display:block}.shape{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.identity-art[open] .one{transform:translate(-10px,-12px) rotate(-8deg)}.identity-art[open] .two{transform:translate(14px,-10px) scale(.8)}.identity-art[open] .three{transform:translate(8px,13px) rotate(12deg)}.art-caption{display:flex;justify-content:space-between;gap:8px;color:var(--accent);font-size:12px}.identity-art p{font-size:12px;line-height:1.6;margin-top:12px}
+.practice-section{border-top:1px solid var(--line);padding:42px 0}.practice-section h2{font-size:clamp(26px,4vw,47px);letter-spacing:-.04em;margin-top:14px}.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}.practice-tile{padding:24px;background:#ebf0ff;border-top:3px solid var(--accent)}.practice-tile h3{font-size:18px;font-weight:600}.practice-tile p{font-size:14px;line-height:1.65;margin-top:10px}
+@media(max-width:740px){.identity-grid{grid-template-columns:1fr}.identity-art{max-width:360px}.practice-grid{grid-template-columns:1fr}.identity-copy h1{font-size:clamp(30px,7.5vw,58px)}}
+@media(prefers-reduced-motion:reduce){.shape{transition:none}}
+</style>
