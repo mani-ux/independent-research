@@ -2,6 +2,89 @@
 import Layout from '../layouts/Layout.astro';
 import { career, profile } from '../data/career';
 import { education } from '../data/education';
+const recommendations = [
+  {
+    "n": "River Brandon",
+    "g": "Managers",
+    "role": "Former reporting manager · Pluralsight",
+    "date": "September 2026",
+    "theme": "Global design leadership",
+    "quote": "He consistently ensured that our strategic direction, quality expectations, operating norms, and culture were communicated and reinforced across the time/distance gap."
+  },
+  {
+    "n": "Manikandan Baluchamy",
+    "g": "Managers",
+    "role": "Former reporting manager · Optum",
+    "date": "July 2025",
+    "theme": "Strategic and tactical design",
+    "quote": "He possesses both strategic and tactical design knowledge which makes him well-suited for environments that demand both leadership and/or hands-on skills respectively."
+  },
+  {
+    "n": "Tamara Fedde",
+    "g": "Peers & partners",
+    "role": "Fellow Senior Design Manager · Pluralsight",
+    "date": "June 2025",
+    "theme": "Design organisation and culture",
+    "quote": "Mani has a strong sense for when to guide, when to challenge, and when to step back — a balance that’s not easy to strike, but he does it with ease."
+  },
+  {
+    "n": "Sampoojya Choppalli",
+    "g": "Peers & partners",
+    "role": "Product colleague · Pluralsight",
+    "date": "July 2025",
+    "theme": "Product partnership",
+    "quote": "He is the kind of leader and collaborator every product manager hopes to have."
+  },
+  {
+    "n": "Niharika Mathur",
+    "g": "Direct reports",
+    "role": "Former direct report · Pluralsight",
+    "date": "July 2025",
+    "theme": "People development",
+    "quote": "What immediately sets him apart is his rare combination of strategic vision and genuine empathy."
+  },
+  {
+    "n": "Pulkit Sinha",
+    "g": "Direct reports",
+    "role": "Former direct report · Pluralsight",
+    "date": "July 2025",
+    "theme": "Empowering designers",
+    "quote": "As my manager and mentor, he didn’t just guide me—he empowered me. He gave me space to lead, stepped in with clarity when needed, and helped me navigate complex UX problems with confidence."
+  },
+  {
+    "n": "Sukanya Jain",
+    "g": "Direct reports",
+    "role": "Former direct report",
+    "date": "July 2025",
+    "theme": "Early-career mentorship",
+    "quote": "His ability to guide us with clarity and structure helped shape the way I approach problem-solving and design thinking."
+  },
+  {
+    "n": "Preya Avadhani",
+    "g": "Direct reports",
+    "role": "Former UX Design Intern · Pluralsight",
+    "date": "July 2025",
+    "theme": "Constructive feedback and growth",
+    "quote": "He creates a supportive environment where learning and collaboration flourish, and his calm, empathetic leadership style makes him someone you genuinely enjoy working with."
+  },
+  {
+    "n": "Ashok C Koruprolu",
+    "g": "Academic collaborators",
+    "role": "Master’s programme colleague",
+    "date": "June 2025",
+    "theme": "Research and collaboration",
+    "quote": "Mani also excels at articulating ideas, effectively communicating his thoughts and findings, and his capability for managing projects ensures a smooth workflow for everyone involved."
+  },
+  {
+    "n": "Silvia Natale",
+    "g": "Academic collaborators",
+    "role": "Master’s project collaborator",
+    "date": "June 2025",
+    "theme": "Strategic design research",
+    "quote": "His contribution was particularly evident in the research and definition phase of the concept, enriching it with details crucial for its realization."
+  }
+];
+
 ---
 <Layout>
   <section class="intro identity-intro" aria-labelledby="intro-title">
@@ -24,6 +107,34 @@ import { education } from '../data/education';
   </div>
 </section>
 
+  <section class="recommendations" id="recommendations" aria-labelledby="recommendations-title">
+  <div class="recommendation-intro">
+    <p class="eyebrow">Professional recommendations</p>
+    <h2 id="recommendations-title">Through the eyes<br />of others.</h2>
+    <p>Perspectives from the people I have led, worked alongside and learned with.</p>
+    <a class="recommendation-source" href="https://www.linkedin.com/in/get2knowmani/details/recommendations/">Original recommendations on LinkedIn <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="recommendation-explorer" data-recommendation-explorer>
+    <div class="recommendation-filters" hidden data-recommendation-controls>
+      <label for="recommendation-filter">Explore by relationship</label>
+      <select id="recommendation-filter" data-filter><option value="All">All perspectives</option><option>Managers</option><option>Peers &amp; partners</option><option>Direct reports</option><option>Academic collaborators</option></select>
+    </div>
+    <div class="recommendation-cards" aria-live="polite" aria-atomic="false">
+      {recommendations.map(item => <figure class="recommendation-card" data-group={item.g}>
+        <figcaption class="recommendation-theme">{item.theme}</figcaption>
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>{item.quote}</p></blockquote>
+        <div class="recommendation-credit"><strong>{item.n}</strong><span>{item.role}</span><span class="recommendation-date">{item.date} · LinkedIn recommendation excerpt</span></div>
+      </figure>)}
+    </div>
+    <div class="recommendation-navigation" hidden data-recommendation-controls>
+      <button type="button" data-prev aria-label="Previous recommendation">←</button>
+      <div class="recommendation-position"><p data-count aria-live="polite"></p><div class="recommendation-progress" data-progress aria-label="Choose a recommendation"></div></div>
+      <button type="button" data-next aria-label="Next recommendation">→</button>
+    </div>
+  </div>
+</section>
+
   <div id="career-education">
   <section class="career" id="career" aria-labelledby="career-title">
     <div class="career-intro"><div class="sticky-intro"><p class="eyebrow"><span class="section-number">01 /</span> Career & Education</p><h2 id="career-title">The path<br /><em>so far.</em></h2><p class="career-context">Design craft. Systems thinking.<br />People and product leadership.</p><span class="year-span">2010 <span aria-hidden="true">⟶</span> Now</span><a class="education-jump" href="#education">Education & learning <span aria-hidden="true">↓</span></a></div></div>
@@ -43,7 +154,7 @@ import { education } from '../data/education';
     </div>
   </section>
   </div>
-<!-- Verified LinkedIn recommendations will be added once the owner supplies or approves the exact text and attribution. -->
+
 </Layout>
 <style>
 .identity-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);align-items:center;gap:clamp(24px,4vw,50px);margin-top:32px}
@@ -58,4 +169,76 @@ import { education } from '../data/education';
 .practice-section{border-top:1px solid var(--line);padding:42px 0}.practice-section h2{font-size:clamp(26px,4vw,47px);letter-spacing:-.04em;margin-top:14px}.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}.practice-tile{padding:24px;background:#ebf0ff;border-top:3px solid var(--accent)}.practice-tile h3{font-size:18px;font-weight:600}.practice-tile p{font-size:14px;line-height:1.65;margin-top:10px}
 @media(max-width:740px){.identity-grid{grid-template-columns:1fr}.identity-art{max-width:360px}.practice-grid{grid-template-columns:1fr}.identity-copy h1{font-size:clamp(30px,7.5vw,58px)}}
 @media(prefers-reduced-motion:reduce){.shape{transition:none}}
+
+.recommendations{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,65px);border-top:1px solid var(--line);padding:48px 0 58px;scroll-margin-top:24px}
+.recommendation-intro h2{font-size:clamp(30px,4.2vw,54px);line-height:1.1;letter-spacing:-.045em;margin:18px 0}
+.recommendation-intro>p:not(.eyebrow){font-size:14px;line-height:1.8;color:var(--muted);max-width:34ch}
+.recommendation-source{display:inline-block;font-size:12px;color:var(--accent);line-height:1.5;margin-top:22px}
+.recommendation-explorer{min-width:0}
+.recommendation-filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:12px;color:var(--muted)}
+.recommendation-filters select{max-width:100%;min-height:44px;padding:8px 12px;background:white;border:1px solid var(--line);font:inherit;color:var(--ink)}
+.recommendation-card{margin:0 0 14px;background:#ebf0ff;border-top:3px solid var(--accent);padding:clamp(20px,3.5vw,40px);display:flex;flex-direction:column;min-height:300px}
+.recommendation-theme{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:600}
+.quote-mark{font-family:Georgia,serif;font-size:62px;line-height:1;color:var(--accent);height:52px;margin-top:10px}
+.recommendation-card blockquote{margin:0 0 28px;padding:0;flex:1}
+.recommendation-card blockquote p{font-size:clamp(18px,2.1vw,26px);line-height:1.5;letter-spacing:-.02em}
+.recommendation-credit{display:grid;gap:5px;border-top:1px solid #c7d2f1;padding-top:18px;font-size:13px;line-height:1.5}
+.recommendation-credit strong{font-size:15px;color:var(--ink)}
+.recommendation-credit span{color:var(--muted)}
+.recommendation-date{font-size:11px}
+.recommendation-navigation{display:flex;align-items:center;gap:14px}
+.recommendation-navigation>button{min-width:44px;min-height:44px;border:1px solid var(--accent);background:white;color:var(--accent);font-size:22px;cursor:pointer}
+.recommendation-navigation>button:hover:not(:disabled){background:var(--accent);color:white}
+.recommendation-navigation>button:disabled{border-color:var(--line);color:#8d929e;cursor:default}
+.recommendation-position{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--muted)}
+.recommendation-progress{display:flex;gap:3px}
+.recommendation-progress :global(button){flex:1;min-width:0;min-height:26px;position:relative;border:0;background:transparent;padding:0;cursor:pointer}
+.recommendation-progress :global(button::after){content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--line)}
+.recommendation-progress :global(button[aria-current="step"]::after){background:var(--accent);height:6px;top:10px}
+.recommendation-explorer [hidden]{display:none!important}
+.recommendation-explorer button:focus-visible,.recommendation-explorer select:focus-visible,.recommendation-progress :global(button:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:740px){.recommendations{grid-template-columns:1fr;gap:25px;padding:32px 0 40px}.recommendation-card{min-height:280px}.recommendation-intro h2 br{display:none}.recommendation-filters{flex-wrap:wrap}}
+
 </style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-recommendation-explorer]');
+  if (root) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.recommendation-card'));
+    const filter = root.querySelector<HTMLSelectElement>('[data-filter]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const progress = root.querySelector<HTMLElement>('[data-progress]')!;
+    let visible = cards;
+    let current = 0;
+    function render() {
+      cards.forEach(card => card.hidden = card !== visible[current]);
+      count.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(visible.length).padStart(2,'0');
+      prev.disabled = current === 0;
+      next.disabled = current === visible.length - 1;
+      Array.from(progress.children).forEach((step,index) => {
+        if (index === current) step.setAttribute('aria-current','step');
+        else step.removeAttribute('aria-current');
+      });
+    }
+    function rebuild() {
+      visible = cards.filter(card => filter.value === 'All' || card.dataset.group === filter.value);
+      current = 0;
+      progress.replaceChildren();
+      visible.forEach((card,index) => {
+        const step = document.createElement('button');
+        step.type = 'button';
+        step.setAttribute('aria-label','Show recommendation by ' + (card.querySelector('strong')?.textContent || (index+1)));
+        step.addEventListener('click',() => { current = index; render(); });
+        progress.append(step);
+      });
+      render();
+    }
+    filter.addEventListener('change',rebuild);
+    prev.addEventListener('click',() => { if(current > 0) {current--;render();} });
+    next.addEventListener('click',() => { if(current < visible.length-1) {current++;render();} });
+    rebuild();
+    root.querySelectorAll<HTMLElement>('[data-recommendation-controls]').forEach(el=>el.hidden=false);
+  }
+</script>
