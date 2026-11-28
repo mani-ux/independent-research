@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/career';
-const { title = profile.name, description = 'The career journey of Manivannan Kalyanasundaram, Product Design & Strategy Leader.' } = Astro.props;
+const { title = profile.name, description = 'Manivannan Kalyanasundaram — Design Leader. Professional journey, research and perspectives.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
@@ -13,15 +13,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <title>{title === profile.name ? `${title} — Design & Strategy` : `${title} — ${profile.name}`}</title>
+    <title>{title === profile.name ? `${title} — Design Leader` : `${title} — ${profile.name}`}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header shell">
       <a class="wordmark" href={`${base}/`} aria-label={`${profile.name}, home`}><span class="monogram" aria-hidden="true">mk<span>·</span></span><span class="wordmark-name">Manivannan<br />Kalyanasundaram</span></a>
-      <nav aria-label="Main navigation"><a class="nav-career" href={`${base}/#career-education`}>Career & Education</a><a href={`${base}/research/`} aria-current={Astro.url.pathname.includes('/research/') ? 'page' : undefined}>Research & Studies</a><a href={`${base}/perspectives/`} aria-current={Astro.url.pathname.includes('/perspectives/') ? 'page' : undefined}>Perspectives</a><a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="Main navigation"><a href={`${base}/`} aria-current={Astro.url.pathname.replace(/\/$/, '') === base ? 'page' : undefined}>Home</a><a href={`${base}/research/`} aria-current={Astro.url.pathname.includes('/research/') ? 'page' : undefined}>Research</a><a href={`${base}/perspectives/`} aria-current={Astro.url.pathname.includes('/perspectives/') ? 'page' : undefined}>Perspectives</a></nav>
     </header>
     <main id="main" class="shell"><slot /></main>
-    <footer class="site-footer shell"><span>Manivannan Kalyanasundaram</span><a href={profile.linkedin}>Find me on LinkedIn <span aria-hidden="true">↗</span></a><a class="back-top" href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+    <footer class="site-footer shell"><span>© {new Date().getFullYear()} Manivannan Kalyanasundaram</span><a class="linkedin-link" href={profile.linkedin} aria-label="Connect on LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3Zm-1.5-11.3A1.75 1.75 0 1 1 6.5 4.2a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-1.2-.4-2-1.5-2-1.2 0-1.8.9-1.8 2V19h-3V9h2.9v1.4c.6-.9 1.5-1.6 3-1.6 2.3 0 3.4 1.5 3.4 4.3Z"/></svg></a></footer>
   </body>
 </html>
+<style>
+  .site-header nav {display:flex; flex-wrap:wrap; gap:clamp(14px,3vw,32px); align-items:center;}
+  .site-header nav a {display:inline-flex; align-items:center; min-height:44px;}
+  .site-footer .linkedin-link {color:var(--accent);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
+  @media(max-width:650px){.site-header nav {width:100%;justify-content:flex-start;} .site-footer {display:flex;align-items:center;} }
+</style>
