@@ -9,6 +9,9 @@ const publications = defineCollection({
     published: z.boolean().default(false),
     date: z.coerce.date(),
     author: z.string(),
+    series: z.string().optional(),
+    part: z.number().int().positive().optional(),
+    parts: z.number().int().positive().optional(),
   }),
 });
 export const collections = { publications };
