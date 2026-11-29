@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <nav aria-label="Main navigation"><a href={`${base}/`} aria-current={Astro.url.pathname.replace(/\/$/, '') === base ? 'page' : undefined}>Home</a><a href={`${base}/research/`} aria-current={Astro.url.pathname.includes('/research/') ? 'page' : undefined}>Research</a><a href={`${base}/perspectives/`} aria-current={Astro.url.pathname.includes('/perspectives/') ? 'page' : undefined}>Perspectives</a></nav>
     </header>
     <main id="main" class="shell"><slot /></main>
-    <footer class="site-footer shell"><span>© {new Date().getFullYear()} Manivannan Kalyanasundaram</span><a class="linkedin-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn (opens in a new tab)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3Zm-1.5-11.3A1.75 1.75 0 1 1 6.5 4.2a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-1.2-.4-2-1.5-2-1.2 0-1.8.9-1.8 2V19h-3V9h2.9v1.4c.6-.9 1.5-1.6 3-1.6 2.3 0 3.4 1.5 3.4 4.3Z"/></svg></a></footer>
+    <footer class="site-footer shell"><span>© {new Date().getFullYear()} Manivannan Kalyanasundaram</span><button type="button" class="analytics-settings" id="analytics-settings" aria-controls="analytics-consent" aria-expanded="false" hidden>Privacy & analytics</button><a class="linkedin-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn (opens in a new tab)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3Zm-1.5-11.3A1.75 1.75 0 1 1 6.5 4.2a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-1.2-.4-2-1.5-2-1.2 0-1.8.9-1.8 2V19h-3V9h2.9v1.4c.6-.9 1.5-1.6 3-1.6 2.3 0 3.4 1.5 3.4 4.3Z"/></svg></a></footer>
     <script>
       // Apply the same external-link policy to every page, including rendered articles.
       for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
@@ -33,6 +33,124 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         }
       }
     </script>
+<section id="analytics-consent" class="analytics-consent" aria-labelledby="analytics-title" hidden>
+  <div class="analytics-copy"><h2 id="analytics-title">Optional website analytics</h2><p>I use Google Analytics to understand how visitors discover and navigate this public website, including approximate location, device, pages viewed and interactions. If you allow analytics, Google receives measurement data and may use analytics cookies. Advertising personalisation is disabled. No analytics tag loads before you allow it. You can change your choice at any time using Privacy &amp; analytics in the footer. Declining does not restrict access.</p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy ↗</a></div>
+  <div class="analytics-actions"><button type="button" id="analytics-decline">Decline analytics</button><button type="button" id="analytics-allow">Allow analytics</button></div>
+</section>
+<script is:inline>
+(() => {
+  const ID = 'G-B04DLGN0YE';
+  const BASE = '/independent-research';
+  const KEY = 'mk_public_analytics_consent_v1';
+  if (location.pathname !== BASE && !location.pathname.startsWith(BASE + '/')) return;
+  const panel = document.getElementById('analytics-consent');
+  const settings = document.getElementById('analytics-settings');
+  const allow = document.getElementById('analytics-allow');
+  const decline = document.getElementById('analytics-decline');
+  if (!panel || !settings || !allow || !decline) return;
+  let choice = null;
+  try { choice = localStorage.getItem(KEY); } catch {}
+  let active = false;
+  let started = false;
+  const seen = new Set();
+  const article = document.querySelector('.article-prose');
+  const cleanURL = new URL(location.origin + location.pathname);
+  const incoming = new URL(location.href);
+  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+    const value = incoming.searchParams.get(key);
+    if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) cleanURL.searchParams.set(key,value);
+  }
+  let referrer = '';
+  try {
+    const ref = new URL(document.referrer);
+    referrer = ref.origin === location.origin && ref.pathname.startsWith(BASE+'/') ? ref.origin+ref.pathname : ref.origin+'/';
+  } catch {}
+  const pageType = article ? 'article' : location.pathname.includes('/perspectives/') ? 'perspectives' : location.pathname.includes('/research/') ? 'research' : 'home';
+  function event(name, params = {}) {
+    if (!active || typeof window.gtag !== 'function') return;
+    window.gtag('event',name,{page_type:pageType,...params});
+  }
+  function once(key, name, params={}) {
+    if (!active || seen.has(key)) return;
+    seen.add(key);
+    event(name,params);
+  }
+  function scan() {
+    if (!active || document.visibilityState !== 'visible') return;
+    const vh=window.innerHeight;
+    if (article) {
+      const rect=article.getBoundingClientRect();
+      const percent=Math.max(0,Math.min(100,(vh-rect.top)/Math.max(rect.height,1)*100));
+      for(const depth of [25,50,75,100]) if(percent>=depth) once('scroll'+depth,'article_scroll_'+depth,{percent_scrolled:depth});
+    }
+    for (const [id,name] of [['career-title','career_view'],['recommendations-title','testimonial_section_view'],['education-title','education_view']]) {
+      const el=document.getElementById(id);
+      if(el){const rect=el.getBoundingClientRect();if(rect.bottom>0&&rect.top<vh) once(id,name);}
+    }
+    const card=document.querySelector('.recommendation-card:not([hidden])');
+    if(card){
+      const rect=card.getBoundingClientRect();
+      const cards=Array.from(document.querySelectorAll('.recommendation-card'));
+      const index=cards.indexOf(card)+1;
+      if(index>0 && Math.min(rect.bottom,vh)-Math.max(rect.top,0)>=Math.min(100,rect.height*.25)) once('testimonial'+index,'testimonial_view',{testimonial_index:index});
+    }
+  }
+  function start() {
+    if(started) return;
+    started=true; active=true;
+    window['ga-disable-'+ID]=false;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('js',new Date());
+    window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:BASE+'/',cookie_flags:'SameSite=Lax;Secure',page_location:cleanURL.href,page_referrer:referrer});
+    const script=document.createElement('script');
+    script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+    document.head.appendChild(script);
+    event('page_view');
+    if(article) event('article_view');
+    scan();
+    let pending=false;
+    const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;scan();});}};
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    document.addEventListener('visibilitychange',schedule);
+    const explorer=document.querySelector('[data-recommendation-explorer]');
+    if(explorer) new MutationObserver(schedule).observe(explorer,{subtree:true,attributes:true,attributeFilter:['hidden']});
+    document.addEventListener('click', e=>{
+      if(!active || !(e.target instanceof Element))return;
+      const link=e.target.closest('a[href]');
+      if(link){
+        let url;
+        try{url=new URL(link.href,location.href);}catch{return;}
+        if(!['https:','http:'].includes(url.protocol))return;
+        const testimonial=link.closest('.recommendation-card');
+        if(testimonial)event('testimonial_click',{link_kind:link.classList.contains('recommender-profile')?'profile':'recommendation'});
+        else if(link.classList.contains('linkedin-link')||url.hostname==='linkedin.com'||url.hostname.endsWith('.linkedin.com'))event('linkedin_click',{link_kind:link.classList.contains('recommendation-source')?'recommendations':'profile'});
+        if((url.origin===location.origin&&url.pathname.startsWith(BASE+'/'))&&(/\.pdf$/i.test(url.pathname)||link.hasAttribute('download'))) event('resume_download',{link_kind:'file_download'});
+        if(url.origin!==location.origin)event('outbound_link',{link_domain:url.hostname});
+        else if(url.pathname.startsWith(BASE+'/')&&url.pathname!==location.pathname)event('site_navigation',{destination_path:url.pathname});
+      }else if(e.target.closest('[data-prev],[data-next],.recommendation-progress button'))event('testimonial_navigation');
+    });
+    document.addEventListener('change',e=>{if(e.target instanceof Element&&e.target.matches('[data-filter]'))event('testimonial_filter');});
+  }
+  function show(open){panel.hidden=!open;settings.setAttribute('aria-expanded',String(open));}
+  function save(value){try{localStorage.setItem(KEY,value);}catch{}choice=value;}
+  settings.hidden=false;
+  settings.addEventListener('click',()=>{show(panel.hidden);if(!panel.hidden)allow.focus();});
+  allow.addEventListener('click',()=>{save('granted');start();show(false);settings.focus({preventScroll:true});});
+  decline.addEventListener('click',()=>{
+    save('denied');active=false;window['ga-disable-'+ID]=true;
+    if(started&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    show(false);settings.focus({preventScroll:true});
+    if(started)location.reload();
+  });
+  if(choice==='granted') start();
+  else if(choice!=='denied')show(true);
+})();
+</script>
   </body>
 </html>
 <style>
@@ -40,4 +158,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .site-header nav a {display:inline-flex; align-items:center; min-height:44px;}
   .site-footer .linkedin-link {color:var(--accent);display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
   @media(max-width:650px){.site-header nav {width:100%;justify-content:flex-start;} .site-footer {display:flex;align-items:center;} }
+
+  .analytics-settings{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px;min-height:44px}
+  .analytics-consent{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(760px,calc(100% - 32px));background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 8px 36px #0002;padding:20px;max-height:calc(100dvh - 32px);overflow:auto}
+  .analytics-consent[hidden],.analytics-settings[hidden]{display:none!important}
+  .analytics-copy h2{font-size:17px;margin:0 0 9px;letter-spacing:-.02em}
+  .analytics-copy p{font-size:13px;line-height:1.65;color:var(--muted)}
+  .analytics-copy a{font-size:12px;color:var(--accent);display:inline-block;margin-top:8px}
+  .analytics-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  .analytics-actions button{font:inherit;font-size:13px;min-height:44px;padding:8px 16px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;flex:1}
+  .analytics-actions button:focus-visible,.analytics-settings:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
