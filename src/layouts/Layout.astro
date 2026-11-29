@@ -48,106 +48,64 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const allow = document.getElementById('analytics-allow');
   const decline = document.getElementById('analytics-decline');
   if (!panel || !settings || !allow || !decline) return;
+
   let choice = null;
   try { choice = localStorage.getItem(KEY); } catch {}
-  let active = false;
   let started = false;
-  const seen = new Set();
-  const article = document.querySelector('.article-prose');
-  const cleanURL = new URL(location.origin + location.pathname);
-  const incoming = new URL(location.href);
-  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
-    const value = incoming.searchParams.get(key);
-    if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) cleanURL.searchParams.set(key,value);
-  }
-  let referrer = '';
-  try {
-    const ref = new URL(document.referrer);
-    referrer = ref.origin === location.origin && ref.pathname.startsWith(BASE+'/') ? ref.origin+ref.pathname : ref.origin+'/';
-  } catch {}
-  const pageType = article ? 'article' : location.pathname.includes('/perspectives/') ? 'perspectives' : location.pathname.includes('/research/') ? 'research' : 'home';
-  function event(name, params = {}) {
-    if (!active || typeof window.gtag !== 'function') return;
-    window.gtag('event',name,{page_type:pageType,...params});
-  }
-  function once(key, name, params={}) {
-    if (!active || seen.has(key)) return;
-    seen.add(key);
-    event(name,params);
-  }
-  function scan() {
-    if (!active || document.visibilityState !== 'visible') return;
-    const vh=window.innerHeight;
-    if (article) {
-      const rect=article.getBoundingClientRect();
-      const percent=Math.max(0,Math.min(100,(vh-rect.top)/Math.max(rect.height,1)*100));
-      for(const depth of [25,50,75,100]) if(percent>=depth) once('scroll'+depth,'article_scroll_'+depth,{percent_scrolled:depth});
-    }
-    for (const [id,name] of [['career-title','career_view'],['recommendations-title','testimonial_section_view'],['education-title','education_view']]) {
-      const el=document.getElementById(id);
-      if(el){const rect=el.getBoundingClientRect();if(rect.bottom>0&&rect.top<vh) once(id,name);}
-    }
-    const card=document.querySelector('.recommendation-card:not([hidden])');
-    if(card){
-      const rect=card.getBoundingClientRect();
-      const cards=Array.from(document.querySelectorAll('.recommendation-card'));
-      const index=cards.indexOf(card)+1;
-      if(index>0 && Math.min(rect.bottom,vh)-Math.max(rect.top,0)>=Math.min(100,rect.height*.25)) once('testimonial'+index,'testimonial_view',{testimonial_index:index});
-    }
-  }
+  const denied = {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
   function start() {
-    if(started) return;
-    started=true; active=true;
-    window['ga-disable-'+ID]=false;
-    window.dataLayer=window.dataLayer||[];
-    window.gtag=function(){window.dataLayer.push(arguments);};
-    window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if (started) return;
+    started = true;
+    window['ga-disable-'+ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',denied);
+    window.gtag('consent','update',{...denied,analytics_storage:'granted'});
     window.gtag('js',new Date());
-    window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:BASE+'/',cookie_flags:'SameSite=Lax;Secure',page_location:cleanURL.href,page_referrer:referrer});
-    const script=document.createElement('script');
-    script.async=true;
-    script.src='https://www.googletagmanager.com/gtag/js?id='+ID;
-    document.head.appendChild(script);
-    event('page_view');
-    if(article) event('article_view');
-    scan();
-    let pending=false;
-    const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;scan();});}};
-    window.addEventListener('scroll',schedule,{passive:true});
-    window.addEventListener('resize',schedule);
-    document.addEventListener('visibilitychange',schedule);
-    const explorer=document.querySelector('[data-recommendation-explorer]');
-    if(explorer) new MutationObserver(schedule).observe(explorer,{subtree:true,attributes:true,attributeFilter:['hidden']});
-    document.addEventListener('click', e=>{
-      if(!active || !(e.target instanceof Element))return;
-      const link=e.target.closest('a[href]');
-      if(link){
-        let url;
-        try{url=new URL(link.href,location.href);}catch{return;}
-        if(!['https:','http:'].includes(url.protocol))return;
-        const testimonial=link.closest('.recommendation-card');
-        if(testimonial)event('testimonial_click',{link_kind:link.classList.contains('recommender-profile')?'profile':'recommendation'});
-        else if(link.classList.contains('linkedin-link')||url.hostname==='linkedin.com'||url.hostname.endsWith('.linkedin.com'))event('linkedin_click',{link_kind:link.classList.contains('recommendation-source')?'recommendations':'profile'});
-        if(url.origin===location.origin&&url.pathname.startsWith(BASE+'/')&&(/\.pdf$/i.test(url.pathname)||link.hasAttribute('download'))) { const isResume=link.hasAttribute('data-resume-download')||/(?:resume|r%C3%A9sum%C3%A9|curriculum-vitae|(?:^|[\/_-])cv(?:[._-]|$))/i.test(url.pathname); event(isResume?'resume_download':'document_download',{link_kind:'file_download'}); }
-        if(url.origin!==location.origin)event('outbound_link',{link_domain:url.hostname});
-        else if(url.pathname.startsWith(BASE+'/')&&url.pathname!==location.pathname)event('site_navigation',{destination_path:url.pathname});
-      }else if(e.target.closest('[data-prev],[data-next],.recommendation-progress button'))event('testimonial_navigation');
+    // Standard GA4 automatic page view. Retain only approved campaign parameters.
+    const pageURL = new URL(location.origin + location.pathname);
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+      const value = new URL(location.href).searchParams.get(key);
+      if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) pageURL.searchParams.set(key,value);
+    }
+    let referrer = '';
+    try {
+      const ref = new URL(document.referrer);
+      referrer = ref.origin === location.origin && ref.pathname.startsWith(BASE+'/') ? ref.origin+ref.pathname : ref.origin+'/';
+    } catch {}
+    window.gtag('config',ID,{
+      send_page_view:true,
+      allow_google_signals:false,
+      allow_ad_personalization_signals:false,
+      cookie_path:BASE+'/',
+      cookie_flags:'SameSite=Lax;Secure',
+      page_location:pageURL.href,
+      page_referrer:referrer
     });
-    document.addEventListener('change',e=>{if(e.target instanceof Element&&e.target.matches('[data-filter]'))event('testimonial_filter');});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id='+ID;
+    tag.id = 'ga4-google-tag';
+    tag.addEventListener('error',()=>console.warn('Google Analytics tag could not be loaded.'));
+    document.head.appendChild(tag);
   }
   function show(open){panel.hidden=!open;settings.setAttribute('aria-expanded',String(open));}
   function save(value){choice=value;try{localStorage.setItem(KEY,value);return true;}catch{return false;}}
   settings.hidden=false;
   settings.addEventListener('click',()=>{show(panel.hidden);if(!panel.hidden)allow.focus();});
-  allow.addEventListener('click',()=>{save('granted');start();show(false);settings.focus({preventScroll:true});});
+  allow.addEventListener('click',()=>{
+    save('granted');
+    if(started && window['ga-disable-'+ID]) {location.reload();return;}
+    start();show(false);settings.focus({preventScroll:true});
+  });
   decline.addEventListener('click',()=>{
-    const persisted=save('denied');active=false;window['ga-disable-'+ID]=true;
-    if(started&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    const persisted=save('denied');
+    window['ga-disable-'+ID]=true;
+    if(started&&window.gtag) window.gtag('consent','update',denied);
     show(false);settings.focus({preventScroll:true});
     if(started&&persisted)location.reload();
   });
-  if(choice==='granted') start();
+  if(choice==='granted')start();
   else if(choice!=='denied')show(true);
 })();
 </script>
