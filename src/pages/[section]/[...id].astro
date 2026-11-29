@@ -4,7 +4,18 @@ import Layout from '../../layouts/Layout.astro';
 export async function getStaticPaths(){return (await getCollection('publications',({data})=>data.published)).map(entry=>({params:{section:entry.data.section,id:entry.id},props:{entry}}));}
 const {entry}=Astro.props;
 const {Content,headings}=await render(entry);
+const readingTime=Math.max(1,Math.ceil((entry.body || '').replace(/<[^>]*>/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim().split(/\s+/).filter(Boolean).length/225));
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const label=entry.data.section==='research'?'Research & Studies':'Perspectives';
 ---
-<Layout title={entry.data.title} description={entry.data.description}><article class="publication-article"><header class="article-heading"><a class="article-back" href={`${base}/${entry.data.section}/`}>← {label}</a><h1>{entry.data.title}</h1><p class="article-deck">{entry.data.description}</p><p class="article-byline">{entry.data.author}<span aria-hidden="true"> · </span><time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time></p></header><div class="article-grid">{headings.filter(h=>h.depth===2).length>0 && <aside class="article-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></aside>}<div class="article-prose"><Content /></div></div></article></Layout>
+<Layout title={entry.data.title} description={entry.data.description}><div class="reading-progress" aria-hidden="true"><span></span></div><article class="publication-article"><header class="article-heading"><a class="article-back" href={`${base}/${entry.data.section}/`}>← {label}</a>{entry.data.series && <p class="article-series eyebrow">{entry.data.series} · Part {entry.data.part} of {entry.data.parts}</p>}<h1>{entry.data.title}</h1><p class="article-deck">{entry.data.description}</p><p class="article-byline">{entry.data.author}<span aria-hidden="true"> · </span><time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time><span aria-hidden="true"> · </span>{readingTime} min read</p></header><div class="article-grid">{headings.filter(h=>h.depth===2).length>0 && <aside class="article-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></aside>}<div class="article-prose"><Content /></div></div></article></Layout>
+
+<style>
+.article-series{margin-top:30px}.article-series+h1{margin-top:14px}.article-prose :global(figure){margin:2em 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.article-prose :global(figure svg){display:block;width:100%;max-width:540px;height:auto;margin:auto}.article-prose :global(figcaption){font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:var(--muted);margin-top:16px}.reading-progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:20;pointer-events:none}.reading-progress span{display:block;width:100%;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+</style>
+<script>
+const bar=document.querySelector<HTMLElement>('.reading-progress span');
+const article=document.querySelector<HTMLElement>('.publication-article');
+function updateProgress(){if(!bar||!article)return;const rect=article.getBoundingClientRect();const distance=Math.max(1,rect.height-window.innerHeight);const progress=Math.max(0,Math.min(1,-rect.top/distance));bar.style.transform='scaleX('+progress+')';}
+window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
+</script>
