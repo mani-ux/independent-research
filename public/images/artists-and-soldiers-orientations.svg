@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="1056" viewBox="0 0 1408 1056" role="img" aria-labelledby="title desc">
+<title id="title">The Artist and the Soldier</title>
+<desc id="desc">A network of varied shapes represents discovering possibilities; an ordered grid represents realising possibilities.</desc>
+<rect width="1408" height="1056" fill="#f5f2ed"/>
+<g stroke="#2948e7" stroke-width="5" fill="none">
+<path d="M382 461L382 183M382 461L160 338M382 461L609 343M382 461L192 648M382 461L557 663"/>
+</g>
+<circle cx="382" cy="183" r="78" fill="#89bff5"/>
+<path d="M159 258L244 406H74Z" fill="#262626"/>
+<rect x="541" y="273" width="138" height="142" fill="#1260ed"/>
+<path d="M192 556L284 648L192 740L100 648Z" fill="#1260ed"/>
+<circle cx="557" cy="663" r="80" fill="#89bff5"/>
+<circle cx="382" cy="461" r="92" fill="#2948e7"/>
+<g>
+<rect x="794" y="169" width="162" height="170" fill="#c6e1fa"/>
+<rect x="975" y="169" width="162" height="170" fill="#9bc8f4"/>
+<rect x="1156" y="169" width="162" height="170" fill="#75b1f5"/>
+<rect x="794" y="359" width="162" height="170" fill="#72aff4"/>
+<rect x="975" y="359" width="162" height="170" fill="#3886ee"/>
+<rect x="1156" y="359" width="162" height="170" fill="#1673f2"/>
+<rect x="794" y="549" width="162" height="170" fill="#125eec"/>
+<rect x="975" y="549" width="162" height="170" fill="#1644e8"/>
+<rect x="1156" y="549" width="162" height="170" fill="#2948e7"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#202020">
+<text x="360" y="860" font-size="78" font-weight="700">The Artist</text>
+<text x="1056" y="860" font-size="78" font-weight="700">The Soldier</text>
+<text x="360" y="935" font-size="43">Discovering possibilities</text>
+<text x="1056" y="935" font-size="43">Realising possibilities</text>
+</g>
+</svg>
