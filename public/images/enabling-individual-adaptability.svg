@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Enabling individual adaptability</title>
+<desc id="desc">Voice, fit and agency are three complementary management considerations for effective adaptation.</desc>
+<rect width="1200" height="1000" fill="#f5f2ed"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#262626">
+<text x="60" y="72" font-size="44" font-weight="700">Enabling individual adaptability</text>
+<text x="60" y="119" font-size="27" fill="#626262">Three complementary management considerations</text>
+<path d="M600 322L235 725H965Z" fill="none" stroke="#2a48e8" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="600" cy="322" r="166" fill="#2a48e8"/>
+<circle cx="235" cy="725" r="166" fill="#a8b9ff"/>
+<circle cx="965" cy="725" r="166" fill="#262626"/>
+<g text-anchor="middle">
+<text x="600" y="316" font-size="58" font-weight="700" fill="#fff">Voice</text>
+<text x="600" y="366" font-size="32" fill="#fff">Contribution</text>
+<text x="235" y="719" font-size="58" font-weight="700">Fit</text>
+<text x="235" y="769" font-size="32">Alignment</text>
+<text x="965" y="719" font-size="58" font-weight="700" fill="#fff">Agency</text>
+<text x="965" y="769" font-size="32" fill="#fff">Ownership</text>
+<text x="600" y="577" font-size="43" font-weight="700">Effective</text>
+<text x="600" y="626" font-size="43" font-weight="700">adaptation</text>
+<text x="600" y="529" font-size="27" fill="#626262">Psychological safety</text>
+<text x="235" y="936" font-size="27" fill="#626262">Person–environment fit</text>
+<text x="965" y="936" font-size="27" fill="#626262">Autonomy support</text>
+</g></g></svg>
